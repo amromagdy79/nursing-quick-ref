@@ -1,0 +1,33 @@
+name: publish-gear
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: swap gear icon
+        run: |
+          python3 - <<'PY'
+          import hashlib, io
+          p = "index.html"
+          s = io.open(p, "rb").read()
+          OLD = b'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>'
+          NEW = b'<svg viewBox="0 0 24 24"><path d="M 10.17 5.24 L 11.00 2.75 L 13.00 2.75 L 13.83 5.24 L 15.48 5.93 L 17.83 4.75 L 19.25 6.17 L 18.07 8.52 L 18.76 10.17 L 21.25 11.00 L 21.25 13.00 L 18.76 13.83 L 18.07 15.48 L 19.25 17.83 L 17.83 19.25 L 15.48 18.07 L 13.83 18.76 L 13.00 21.25 L 11.00 21.25 L 10.17 18.76 L 8.52 18.07 L 6.17 19.25 L 4.75 17.83 L 5.93 15.48 L 5.24 13.83 L 2.75 13.00 L 2.75 11.00 L 5.24 10.17 L 5.93 8.52 L 4.75 6.17 L 6.17 4.75 L 8.52 5.93 Z"/><circle cx="12" cy="12" r="3.15"/></svg>'
+          n = s.count(OLD)
+          print("occurrences:", n)
+          assert n == 22, n
+          out = s.replace(OLD, NEW)
+          h = hashlib.sha256(out).hexdigest()
+          print("sha256:", h)
+          assert h == "705c70271a545a0aa9cc804278e66182ae8343ac9e9ecc6de3e1d8b9fb8f00b7", h
+          io.open(p, "wb").write(out)
+          print("written")
+          PY
+          git config user.name amromagdy79
+          git config user.email amromagdy79@users.noreply.github.com
+          git add index.html
+          git commit -m "gear icon: new mark on all 22 headers"
+          git push
