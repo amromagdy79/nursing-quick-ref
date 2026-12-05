@@ -139,12 +139,85 @@ html[data-theme=dark] .card2 .l.danger{color:#ff9d94}
 .when{display:flex;gap:6px;align-items:flex-start;margin:0 0 8px;font-size:calc(11px * var(--k,1));color:var(--mut);line-height:1.5}
 .when svg{width:14px;height:14px;stroke:var(--mut2);fill:none;stroke-width:1.8;flex:0 0 14px;margin-top:2px}
 .when span{flex:1}
+.bsec{border:1px solid var(--line);border-radius:12px;background:var(--surf);margin:0 0 10px;overflow:hidden}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;cursor:pointer;font-size:calc(12.5px * var(--k,1));font-weight:700;color:var(--ink);line-height:1.35}
+.bhead svg{width:16px;height:16px;stroke:var(--mut2);fill:none;stroke-width:1.9;flex:0 0 16px;transition:transform .18s ease}
+.bsec.on .bhead svg{transform:rotate(180deg)}
+.bbody{display:none;padding:0 13px 6px}
+.bsec.on .bbody{display:block}
+.bel{padding:10px 0;border-top:1px solid var(--line)}
+.bel:first-child{border-top:0;padding-top:2px}
+.bel b{display:block;font-size:calc(12.4px * var(--k,1));font-weight:600;color:var(--ink);line-height:1.45;margin-bottom:4px}
+.bel p{font-size:calc(11px * var(--k,1));color:var(--mut);line-height:1.55}
+.ball{display:flex;justify-content:flex-start;margin:0 0 12px}
+.ball .rbtn{font-family:inherit;font-size:calc(11px * var(--k,1));font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ball .rbtn:active{opacity:.65}
+/* ===== design pass 12:05 — A header · B cards · underline tabs ===== */
+html{--bg:#f4f6fa;--surf:#ffffff;--soft:#eef1f6;--card:#ffffff;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 16px rgba(15,23,42,.05);--accbg:rgba(22,87,184,.10)}
+html[data-theme=dark]{--bg:#0b0f15;--surf:#141a23;--soft:#0e141c;--card:#141a23;--sh:0 1px 2px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.30);--accbg:rgba(123,167,245,.14)}
+.hd{padding:11px 18px 10px;border-bottom:1px solid var(--line)}
+.hdctx{font-size:calc(10.5px * var(--k,1));letter-spacing:.10em;color:var(--mut2)}
+.pgt{padding:16px 18px 0}
+.pgh{font-size:calc(25px * var(--k,1));font-weight:700;margin:0;line-height:1.3}
+.pgen{font-size:calc(9.5px * var(--k,1));letter-spacing:.13em;color:var(--mut2);margin-top:5px}
+.top{padding:11px 18px 10px;border-bottom:1px solid var(--line)}
+.back{color:var(--ink);font-size:calc(12px * var(--k,1))}
+.back svg{stroke:var(--mut2);width:15px;height:15px;stroke-width:1.9}
+.gear{background:transparent;width:30px;height:30px;flex:0 0 30px}
+.gear svg{stroke:var(--mut2);width:18px;height:18px;stroke-width:1.7}
+.star{background:transparent}
+.sr{margin:14px 18px 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);font-size:calc(12.5px * var(--k,1))}
+.body{padding:2px 18px 12px}
+.cnt{padding:10px 18px}
+.crumb{margin:10px 18px 4px;font-size:calc(10.5px * var(--k,1));color:var(--mut2)}
+h1{margin:0 18px;font-size:calc(22px * var(--k,1));line-height:1.35}
+.en{margin:3px 18px 8px}
+.chips{margin:8px 18px 10px}
+.chip{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.chip.dr{background:var(--accbg);border-color:transparent;color:var(--acc)}
+.grp{margin:16px 4px 8px;letter-spacing:.04em;color:var(--mut)}
+.rowi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;box-shadow:var(--sh)}
+.rowi:last-child{border-bottom:1px solid var(--line);margin-bottom:0}
+.ic{width:36px;height:36px;border-radius:11px;flex:0 0 36px}
+.ic svg{width:18px;height:18px}
+.tt b{font-size:calc(13.5px * var(--k,1));font-weight:700}
+.tt span{font-size:calc(11px * var(--k,1));margin-top:2px}
+.tabs{gap:16px;padding:0 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font-size:calc(12px * var(--k,1));padding:3px 1px 9px;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mut)}
+.tab.on{color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.tab.on:after{content:none}
+.seg2{display:flex;gap:18px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0 -18px 12px;padding:0 18px;overflow-x:auto;scrollbar-width:none}
+.seg2::-webkit-scrollbar{display:none}
+.seg2 i{flex:0 0 auto;font-size:calc(12px * var(--k,1));padding:2px 1px 9px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.seg2 i.on{background:transparent;color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.sec{display:flex;align-items:center;gap:7px;font-size:calc(11px * var(--k,1));font-weight:700;color:var(--ink);letter-spacing:0;margin:16px 0 8px}
+.sec:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--acc);flex:0 0 4px}
+.prs{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:2px 14px;margin-bottom:10px}
+.pr{border-bottom:1px solid var(--line);padding:9px 0}
+.pr:last-child{border-bottom:0}
+.prs .rowi{background:transparent;border:0;border-radius:0;box-shadow:none;padding:9px 0;margin:0;border-bottom:1px solid var(--line)}
+.prs .rowi:last-child{border-bottom:0}
+.res{background:var(--card);box-shadow:var(--sh)}
+.card2{background:var(--card);box-shadow:var(--sh);border-radius:14px}
+.step{background:var(--card);box-shadow:var(--sh)}
+.bsec{background:var(--card);box-shadow:var(--sh);border-radius:14px}
+.bhead{padding:13px 14px}
+.bsec.on .bhead{background:var(--accbg)}
+.bsec.on .bhead span{color:var(--acc)}
+.bbody{padding:0 14px 6px}
+.ball .rbtn{background:var(--card);box-shadow:var(--sh)}
+.sel button{background:var(--card);box-shadow:var(--sh)}
+.sel button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+html[data-theme=dark] .sel button.on{color:#08111f}
+.selb{background:var(--card);box-shadow:var(--sh)}
 </style></head><body><div id="app">
 
 <!-- HOME -->
 <section class="sc on" id="home">
- <div class="hd"><div class="brand"><b>دليل التمريض</b><span>NURSING REFERENCE</span></div>
+ <div class="hd"><div class="hdctx">العناية المركزة · نسخة الجيب</div>
   <div class="gear" onclick="go('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div></div>
+ <div class="pgt"><h1 class="pgh">دليل التمريض</h1><div class="pgen">NURSING REFERENCE</div></div>
  <div class="sr" onclick="go('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg> ابحث عن خطة أو دواء أو موضوع</div>
  <div class="body">
   <div class="grp">رعاية مباشرة</div>
@@ -1241,7 +1314,7 @@ var PLANS=[
 var cur=0,PT=0;
 /* ===== الحزم الوقائية للعناية المركزة ===== */
 var BUN=[
- {id:'cl',t:'CLABSI · السنترلاين',en:'Central line bundle (CLABSI)',when:'وقت التركيب، وكل وردية، وعند كل غيار أو تعامل مع الخط',
+ {id:'cl',t:'CLABSI · السنترلاين',en:'Central line bundle (CLABSI)',when:'وقت التركيب، وفي المتابعة اليومية، وعند كل غيار أو تعامل مع الخط',
   src:'إرشادات CDC للوقاية من عدوى الدم المرتبطة بالخط المركزي بأسلوب عام. المحاليل والمواعيد ومدة الغيار: بروتوكول القسم.',
   secs:[
    {h:'وقت التركيب — مسؤولية الممرض',items:[
@@ -1252,7 +1325,7 @@ var BUN=[
     ['تثبيت الخط وتغطيته بغيار معقم شفاف','التثبيت الضعيف بيخلي الخط يتحرك ويعمل التهاب، والشفاف بيسمح تشوف المكان'],
     ['التأكد من وضع المريض وموقع الطرف قبل أول استخدام','وضع غلط بيسبب انثناء أو ضغط على الوريد'],
     ['تسجيل تاريخ التركيب والموقع والمقاس واسم من ركّبه','من غير تاريخ مفيش مراجعة للحاجة ولا لموعد الغيار']]},
-   {h:'كل وردية',items:[
+   {h:'المتابعة اليومية',items:[
     ['غسل الأيدي وجاون وقفازات عند أي تعامل مع الخط أو المنفذ','الأيدي أهم ناقل للعدوى للخط'],
     ['فحص مكان الدخول: احمرار، ألم، تورم، إفرازات، نزيف','أول علامة عدوى موضعية بتظهر قبل الحرارة'],
     ['التأكد من ثبات الخط والغيار سليم وملتصق','غيار مفكوك معناه مكان مكشوف للبكتيريا'],
@@ -1276,7 +1349,7 @@ var BUN=[
     ['تسريب أو خروج الخط جزئياً','الخط مش في مكانه ومش مأمون'],
     ['تورم موضعي أو انتفاخ تحت الجلد','تسريب سوائل أو دم في النسيج'],
     ['ضيق نفس مفاجئ بعد توصيل أو سحب','شك في دخول هوا أو انسداد في الخط']]}]},
- {id:'uc',t:'CAUTI · القسطرة البولية',en:'Urinary catheter bundle (CAUTI)',when:'عند التركيب، وكل وردية، ومراجعة يومية للحاجة',
+ {id:'uc',t:'CAUTI · القسطرة البولية',en:'Urinary catheter bundle (CAUTI)',when:'عند التركيب، وفي المتابعة اليومية، ومراجعة يومية للحاجة',
   src:'إرشادات CDC للوقاية من عدوى المسالك المرتبطة بالقسطرة بأسلوب عام. طريقة العينة والتثبيت: بروتوكول القسم.',
   secs:[
    {h:'قبل التركيب',items:[
@@ -1286,7 +1359,7 @@ var BUN=[
     ['تركيب بتقنية معقمة وبأصغر مقاس مناسب','المقاس الكبير بيأذي الغشاء المخاطي'],
     ['تثبيت القسطرة بدون شد وتأمين الكيس','الشد بيعمل التهاب واحتكاك مستمر'],
     ['تسجيل تاريخ التركيب والداعي','أساس مراجعة الحاجة اليومية']]},
-   {h:'كل وردية',items:[
+   {h:'المتابعة اليومية',items:[
     ['الحفاظ على نظام مغلق بدون فصل غير ضروري','كل فصل بيفتح باب للعدوى'],
     ['الكيس أقل من مستوى المثانة ومش على الأرض','يمنع رجوع البول للمثانة'],
     ['الأنبوبة بدون انثناء أو التصاق','الانثناء بيحبس البول ويعمل ارتجاع'],
@@ -1343,7 +1416,7 @@ BUN.push(
     ['غياب النبض أو تغير لون الطرف المثبت','نقص تروية حاد للطرف'],
     ['قلة بول','نقص سوائل أو فشل كلوي'],
     ['هبوط وعي أو تشوش جديد','نقص أكسجين أو نزيف أو هذيان']]}]},
- {id:'pi',t:'قرح الفراش',en:'Pressure injury bundle · الخدد',when:'عند الدخول، وكل وردية، وبعد أي تغير في الحركة أو التغذية',
+ {id:'pi',t:'قرح الفراش',en:'Pressure injury bundle · الخدد',when:'عند الدخول، وفي المتابعة اليومية، وبعد أي تغير في الحركة أو التغذية',
   src:'معايير جاهار لسلامة المريض + مرجع تمريض عناية مركزة. جدول التقليب والمراتب: بروتوكول القسم.',
   secs:[
    {h:'التقييم',items:[
@@ -1366,10 +1439,10 @@ BUN.push(
     ['مراجعة البروتين والسوائل مع فريق التغذية','البروتين ضروري لترميم الجلد'],
     ['تسجيل الأكل والشرب الفعلي','قرار التغذية بيتبني على الحساب مش على التقدير']]},
    {h:'الأجهزة والأنابيب',items:[
-    ['رفع الأجهزة والأنابيب وفحص الجلد تحتها كل وردية','نص القرح بتظهر تحت الأجهزة مش تحت المريض'],
+    ['رفع الأجهزة والأنابيب وفحص الجلد تحتها في المتابعة اليومية','نص القرح بتظهر تحت الأجهزة مش تحت المريض'],
     ['التأكد من مقاس الجاون والرباط مش ضاغط','الضغط من الرباط بيعمل قرح خفية']]},
    {h:'التسجيل والتسليم',items:[
-    ['تسجيل حالة الجلد والإجراءات في كل وردية','التسجيل بيمنع تفويت التدهور'],
+    ['تسجيل حالة الجلد والإجراءات في المتابعة اليومية','التسجيل بيمنع تفويت التدهور'],
     ['تسليم مناطق الخطر والقرح في تسليم الوردية','اللي جاي لازم يعرف يبدأ منين'],
     ['تعليم المريض والأهل المشاركة في التقليب','بيقلل الضغط بين الورديات']]},
    {h:'إبلاغ فوراً',items:[
@@ -1380,9 +1453,9 @@ BUN.push(
 );
 
 BUN.push(
- {id:'vap',t:'VAP · التهاب الرئة المرتبط بالمنفس',en:'VAP bundle',when:'كل وردية، وبعد كل شفط أو تغيير وضع',
+ {id:'vap',t:'VAP · التهاب الرئة المرتبط بالمنفس',en:'VAP bundle',when:'في المتابعة اليومية، وبعد كل شفط أو تغيير وضع',
   src:'إرشادات CDC للوقاية من الالتهاب الرئوي المرتبط بالمنفس بأسلوب عام. المحاليل والمواعيد: بروتوكول القسم.',
-  secs:[{h:'كل وردية',items:[
+  secs:[{h:'المتابعة اليومية',items:[
    ['غسل الأيدي قبل وبعد التعامل مع الأنبوبة أو المنفس','الأيدي ناقلة للبكتيريا من مريض لمريض'],
    ['رأس السرير مرفوع حسب البروتوكول إلا لو فيه أمر غير كده','الرقاد المسطح بيزود الارتجاع والالتهاب الرئوي'],
    ['عناية بالفم بمحلول مخصص حسب البروتوكول','بكتيريا الفم بتنزل للرئة عن طريق الأنبوبة'],
@@ -1410,9 +1483,9 @@ BUN.push(
     ['متابعة الضغط والتروية كل فترة قصيرة حسب البروتوكول','الرافعة بتحتاج قياس متكرر مش قياس مرة'],
     ['متابعة البول والوعي والأطراف','التروية بتقاس بالمجموع مش بالضغط لوحده'],
     ['مراجعة النتائج واللاكتات مع الطبيب','بتحدد هل الحالة بتتحسن ولا محتاجة تعديل']]}]},
- {id:'abcdef',t:'ABCDEF · التهدئة والهذيان',en:'ABCDEF bundle',when:'كل وردية، ومراجعة يومية في الوردية الصباحية',
+ {id:'abcdef',t:'ABCDEF · التهدئة والهذيان',en:'ABCDEF bundle',when:'في المتابعة اليومية، ومراجعة يومية في الوردية الصباحية',
   src:'إرشادات ABCDEF وPADIS بأسلوب عام. المقاييس وجدول الإيقاظ: بروتوكول القسم.',
-  secs:[{h:'كل وردية',items:[
+  secs:[{h:'المتابعة اليومية',items:[
    ['تقييم الألم وعلاجه أولاً','الألم سبب رئيسي للهذيان والشد'],
    ['تجربة إيقاظ يومي وتقليل التهدئة حسب البروتوكول','التهدئة الزيادة بتطوّل المنفس والدخول'],
    ['اختيار المهدئ المناسب ومراجعة الأدوية المسببة للهذيان','بعض المهدئات بتزود الهذيان بدل ما تقلله'],
@@ -1421,9 +1494,9 @@ BUN.push(
    ['مشاركة الأهل ووجودهم لو البروتوكول يسمح','الوجود المألوف بيقلل الارتباك'],
    ['ضبط النوم: ضوء هادي وصوت أقل بالليل','قلة النوم من أقوى أسباب الهذيان'],
    ['مراجعة الأنابيب والقيود وتقليلها','كل قيد وكل أنبوبة زيادة بتزود الهذيان']]}]},
- {id:'vte',t:'VTE · الوقاية من الجلطات',en:'VTE bundle',when:'عند الدخول، وكل وردية',
+ {id:'vte',t:'VTE · الوقاية من الجلطات',en:'VTE bundle',when:'عند الدخول، وفي المتابعة اليومية',
   src:'مرجع تمريض + إرشادات الوقاية من الجلطات الوريدية بأسلوب عام. التقييم والجوارب: بروتوكول القسم.',
-  secs:[{h:'كل وردية',items:[
+  secs:[{h:'المتابعة اليومية',items:[
    ['تقييم خطر الجلطة عند الدخول وعند أي تغير','الخطر بيتغير مع الجراحة والحركة والمرض'],
    ['حركة ومشي مبكر حسب الحالة','الحركة بتشتغل زي مضاد التجلط الطبيعي'],
    ['تمارين كعب وأصابع في السرير','بتخلي الدم يتحرك في الساق الراقدة'],
@@ -1442,9 +1515,9 @@ BUN.push(
    ['خلع الجاون والقفازات بالطريقة الصح ثم غسل الأيدي','القفاز مش بديل عن غسل الأيدي'],
    ['تغطية الجروح في الأيدي وخلع الحلي','الجروح والحلي بيحتبسوا ميكروبات'],
    ['تعليم الزوار والأهل','الزوار ناقلين للعدوى برضه']]}]},
- {id:'oral',t:'العناية بالفم',en:'Oral care',when:'كل وردية، وأكتر في المريض على المنفس',
+ {id:'oral',t:'العناية بالفم',en:'Oral care',when:'في المتابعة اليومية، وأكتر في المريض على المنفس',
   src:'مرجع تمريض عناية مركزة + إرشادات العناية بالفم ضمن حزمة VAP. المحاليل: بروتوكول القسم.',
-  secs:[{h:'كل وردية',items:[
+  secs:[{h:'المتابعة اليومية',items:[
    ['تقييم الفم: جفاف، تقرحات، إفرازات، رائحة','التقييم بيحدد نوع العناية المطلوبة'],
    ['تنظيف الفم بمحلول مخصص حسب البروتوكول','بيقلل بكتيريا الفم اللي بتنزل للرئة'],
    ['ترطيب الشفاه','الجفاف بيعمل تشقق ونزيف'],
@@ -1465,9 +1538,9 @@ BUN.push(
     ['مشي بمساعدة حسب القدرة','المشي أسرع طريق لاستعادة القوة'],
     ['تسجيل المسافة أو المدة ورد فعل المريض','بيوضح التقدم من وردية لوردية'],
     ['إيقاف الحركة لو تدهور الضغط أو التشبع أو النبض','الاستمرار في حركة غير آمنة خطر']]}]},
- {id:'nutrition',t:'التغذية المبكرة',en:'Nutrition bundle',when:'كل وردية، ومراجعة يومية',
+ {id:'nutrition',t:'التغذية المبكرة',en:'Nutrition bundle',when:'في المتابعة اليومية، ومراجعة يومية',
   src:'مرجع تمريض عناية مركزة + إرشادات التغذية في العناية بأسلوب عام. السعرات والبروتين: فريق التغذية وبروتوكول القسم.',
-  secs:[{h:'كل وردية',items:[
+  secs:[{h:'المتابعة اليومية',items:[
    ['تقييم التغذية عند الدخول','سوء التغذية بيطوّل الدخول ويبطئ الشفاء'],
    ['مراجعة الحاجة للسعرات والبروتين مع فريق التغذية','الحساب بيتغير مع الحالة والوزن'],
    ['رأس السرير مرفوع أثناء التغذية وبعدها حسب البروتوكول','بيقلل الارتجاع والشرقة'],
@@ -1499,9 +1572,9 @@ BUN.push(
     ['مراقبة علامات التفاعل: حرارة، رجفة، طفح، ألم ظهر، ضيق نفس','دي علامات تفاعل نقل دم'],
     ['الإيقاف الفوري والإبلاغ لو ظهر أي علامة','الاستمرار في التفاعل خطر على الحياة'],
     ['تسجيل الوقت والوحدة ورد الفعل','السجل هو اللي بيحمي المريض والفريق']]}]},
- {id:'falls',t:'الوقاية من السقوط',en:'Falls bundle',when:'عند الدخول، وكل وردية، وبعد أي تغيير في الحالة أو الدواء',
+ {id:'falls',t:'الوقاية من السقوط',en:'Falls bundle',when:'عند الدخول، وفي المتابعة اليومية، وبعد أي تغيير في الحالة أو الدواء',
   src:'معايير جاهار لسلامة المريض + مرجع تمريض. أداة التقييم: بروتوكول القسم.',
-  secs:[{h:'كل وردية',items:[
+  secs:[{h:'المتابعة اليومية',items:[
    ['تقييم خطر السقوط عند الدخول وكل تغير','الخطر بيتغير مع الأدوية والحالة'],
    ['سرير منخفض وعجلات مقفولة','أي حركة مفاجئة من سرير عالي بتبقى سقوط'],
    ['زر النداء في متناول المريض وتعريفه بيه','طلب المساعدة قبل الحركة بيمنع السقوط'],
@@ -1532,7 +1605,7 @@ BUN.push(
    {h:'بعد العملية',items:[
     ['غيار الجرح بتقنية معقمة وبمواعيد البروتوكول','كل غيار فرصة تلوث لو مش معقم'],
     ['غسل الأيدي قبل وبعد أي تعامل مع الجرح','الأيدي هي الناقل الأساسي'],
-    ['فحص الجرح كل وردية: احمرار، تورم، سخونة، إفرازات، ألم متزايد','أول علامة عدوى موضعية'],
+    ['فحص الجرح في المتابعة اليومية: احمرار، تورم، سخونة، إفرازات، ألم متزايد','أول علامة عدوى موضعية'],
     ['عدم فتح الجرح أو لمسه بأيدي غير معقمة بدون أمر','الفتح بيفتح باب للعدوى'],
     ['الحفاظ على جفاف الغيار وتغييره لو مبلول','الرطوبة وسط مناسب للبكتيريا'],
     ['متابعة الحرارة والكرات البيضاء','علامات العدوى العامة'],
@@ -1544,7 +1617,7 @@ BUN.push(
     ['حرارة أو رجفة','عدوى عامة'],
     ['انفتاح الجرح أو إفرازات غزيرة','مشكلة في الشفاء'],
     ['ألم بطن أو تورم مع حرارة بعد عملية بطن','شك في تجمع أو خراج']]}]},
- {id:'pain',t:'إدارة الألم',en:'Pain management bundle',when:'عند الدخول، وكل وردية، وبعد أي إجراء أو تغيير في الحالة',
+ {id:'pain',t:'إدارة الألم',en:'Pain management bundle',when:'عند الدخول، وفي المتابعة اليومية، وبعد أي إجراء أو تغيير في الحالة',
   src:'مرجع تمريض + إرشادات إدارة الألم بأسلوب عام. المقاييس والمسكنات: أمر الطبيب وبروتوكول القسم.',
   secs:[
    {h:'التقييم',items:[
@@ -1585,17 +1658,23 @@ function renderBunList(){var h='';
  var c=document.getElementById('bcount');if(c)c.textContent=bunAr(BUN.length)+' حزمة · عناصر وأسبابها';}
 function openBunList(){renderBunList();go('blist');}
 function openBundle(id){drawBundle(id);go('bundle');}
+function bsecToggle(i){var el=document.getElementById('bs_'+i);if(el)el.classList.toggle('on');bunAllLabel();}
+function bunAnyClosed(){var els=document.querySelectorAll('#bnb .bsec');for(var i=0;i<els.length;i++){if(!els[i].classList.contains('on'))return true;}return false;}
+function bunAll(open){var els=document.querySelectorAll('#bnb .bsec');for(var i=0;i<els.length;i++)els[i].classList.toggle('on',open);bunAllLabel();}
+function bunAllLabel(){var b=document.getElementById('ball');if(b)b.textContent=bunAnyClosed()?'افتح الكل':'اقفل الكل';}
+function bunAllToggle(){bunAll(bunAnyClosed()?1:0);}
 function drawBundle(id){var b=bunById(id);if(!b)return;
  document.getElementById('bnh').textContent=b.t;
  document.getElementById('bne').textContent=b.en;
  var h='<div class="when"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>'+b.when+'</span></div>';
- b.secs.forEach(function(s){
-  h+='<div class="grp">'+s.h+'</div><div class="prs">';
-  s.items.forEach(function(x){h+='<div class="pr"><span class="pn">•</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>';});
-  h+='</div>';
+ h+='<div class="ball"><button class="rbtn" id="ball" onclick="bunAllToggle()">افتح الكل</button></div>';
+ b.secs.forEach(function(s,i){
+  h+='<div class="bsec'+(i===0?' on':'')+'" id="bs_'+i+'"><div class="bhead" onclick="bsecToggle('+i+')"><span>'+s.h+'</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div><div class="bbody">';
+  s.items.forEach(function(x){h+='<div class="bel"><b>'+x[0]+'</b><p>'+x[1]+'</p></div>';});
+  h+='</div></div>';
  });
  h+='<div class="src">'+b.src+'<br>مسودة للمراجعة — مش معتمدة من لجنة ولا من بروتوكول المستشفى.</div>';
- document.getElementById('bnb').innerHTML=h;}
+ document.getElementById('bnb').innerHTML=h;bunAllLabel();}
 
 function openCard(){openCards();}
 
@@ -1621,7 +1700,7 @@ function renderPlans(q){q=(q||'').trim().toLowerCase();var h='';
  PLANS.forEach(function(p,i){var hay=(p.ar+' '+p.en+' '+p.sh).toLowerCase();if(q&&hay.indexOf(q)<0)return;
   h+='<div class="rowi" onclick="pickPlan('+i+')"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 4h8v3H8z"/><path d="M7 6H5v14h14V6h-2"/><path d="M9 12h6M9 16h4"/></svg></div><div class="tt"><b>'+p.ar+'</b><span>'+p.en+'</span></div><svg class="ar" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></div>';});
  document.getElementById('plrows').innerHTML=h||'<div class="lg">لا نتائج</div>';}
-function setPT(t){PT=t;drawPlan(cur);}
+function setPT(t){PT=t;drawPlan(cur);tabScroll('planbox');}
 PLANS.push(
  {id:'naus',sh:'الغثيان',ar:'الغثيان والقيء',en:'Nausea',
   dx:'غثيان مرتبط بالعلاج الكيماوي أو الأدوية أو الألم أو جراحة حديثة.',
@@ -2992,7 +3071,8 @@ function renderCards(){var h='';
  document.getElementById('clrows').innerHTML=h;}
 function openCards(){renderCards();go('clist');}
 function openCardIdx(i){CURC=i;CTAB=parseInt(Q.get('ct')||'0',10)||0;drawCard();go('card');}
-function setCTAB(t){CTAB=t;drawCard();}
+function tabScroll(id){setTimeout(function(){var box=document.getElementById(id);if(!box)return;var a=box.querySelector('.on');if(!a)return;try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}},0);}
+function setCTAB(t){CTAB=t;drawCard();tabScroll('ctab');}
 function planIdx(id){for(var i=0;i<PLANS.length;i++)if(PLANS[i].id===id)return i;return 0;}
 function drawCard(){var c=CARDS[CURC];
  document.getElementById('ccr').textContent=c.cr;
