@@ -1,5 +1,5 @@
 /* دليل التمريض — service worker: cache-first, network fallback */
-const CACHE = 'nursing-shell-v6';
+const CACHE = 'nursing-shell-v8';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
