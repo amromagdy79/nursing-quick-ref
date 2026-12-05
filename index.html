@@ -1,20 +1,20 @@
 <!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1657b8">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="التمريض">
+<meta name="apple-mobile-web-app-title" content="Ideal Nurse">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>دليل التمريض</title>
+<title>Ideal Nurse - دليل التمريض</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{font-family:"Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:calc(15px * var(--k,1));touch-action:manipulation}
-html{--k:1;--acc:#1657b8;--acc-s:#1657b8;--bg:#fff;--surf:#f7f9fc;--soft:#f7f9fc;--ic:#eef3fb;--ink:#0f172a;--ink2:#334155;--mut:#64748b;--mut2:#93a1b5;--line:#e6ebf3;--amber-bg:#fff7ed;--amber-ln:#fde3c4;--amber-tx:#8a5a17;--red-bg:#fef2f2;--red-ln:#fbd5d5;--red-tx:#b42318;--red-h:#9a1c12}
-html[data-theme=dark]{--acc:#7ba7f5;--acc-s:#2f6fd0;--bg:#0f1319;--surf:#161c24;--soft:#161c24;--ic:#1b2430;--ink:#e9eef6;--ink2:#c3cfdd;--mut:#93a1b4;--mut2:#5f6c7e;--line:#242d39;--amber-bg:#241d10;--amber-ln:#5c4720;--amber-tx:#e5c489;--red-bg:#2a1416;--red-ln:#6b2a2e;--red-tx:#f0c3bf;--red-h:#ff9d94}
+html{--k:1;--acc:#1d4ed8;--acc-s:#1d4ed8;--acc-d:#1e3a8a;--bg:#fff;--surf:#f7f9fc;--soft:#f7f9fc;--ic:#eaf4ff;--ink:#0f172a;--ink2:#334155;--mut:#64748b;--mut2:#93a1b5;--line:#e6ebf3;--amber-bg:#fff7ed;--amber-ln:#fde3c4;--amber-tx:#8a5a17;--red-bg:#fef2f2;--red-ln:#fbd5d5;--red-tx:#b42318;--red-h:#9a1c12}
+html[data-theme=dark]{--acc:#7dd3fc;--acc-s:#0369a1;--acc-d:#bae6fd;--bg:#0f1319;--surf:#161c24;--soft:#161c24;--ic:#1b2430;--ink:#e9eef6;--ink2:#c3cfdd;--mut:#93a1b4;--mut2:#5f6c7e;--line:#242d39;--amber-bg:#241d10;--amber-ln:#5c4720;--amber-tx:#e5c489;--red-bg:#2a1416;--red-ln:#6b2a2e;--red-tx:#f0c3bf;--red-h:#ff9d94}
 #app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
 .sc{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
 .sc.on{display:flex}
@@ -153,8 +153,8 @@ html[data-theme=dark] .card2 .l.danger{color:#ff9d94}
 .ball .rbtn{font-family:inherit;font-size:calc(11px * var(--k,1));font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ball .rbtn:active{opacity:.65}
 /* ===== design pass 12:05 — A header · B cards · underline tabs ===== */
-html{--bg:#f4f6fa;--surf:#ffffff;--soft:#eef1f6;--card:#ffffff;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 16px rgba(15,23,42,.05);--accbg:rgba(22,87,184,.10)}
-html[data-theme=dark]{--bg:#0b0f15;--surf:#141a23;--soft:#0e141c;--card:#141a23;--sh:0 1px 2px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.30);--accbg:rgba(123,167,245,.14)}
+html{--bg:#f4f6fa;--surf:#ffffff;--soft:#eef1f6;--card:#ffffff;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 16px rgba(15,23,42,.05);--accbg:rgba(29,78,216,.10)}
+html[data-theme=dark]{--bg:#0b0f15;--surf:#141a23;--soft:#0e141c;--card:#141a23;--sh:0 1px 2px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.30);--accbg:rgba(125,211,252,.14)}
 .hd{padding:11px 18px 10px;border-bottom:1px solid var(--line)}
 .hdctx{font-size:calc(10.5px * var(--k,1));letter-spacing:.10em;color:var(--mut2)}
 .pgt{padding:16px 18px 0}
@@ -211,13 +211,21 @@ h1{margin:0 18px;font-size:calc(22px * var(--k,1));line-height:1.35}
 .sel button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 html[data-theme=dark] .sel button.on{color:#08111f}
 .selb{background:var(--card);box-shadow:var(--sh)}
+
+/* ===== identity: Ideal Nurse (blue) ===== */
+.brand{display:flex;align-items:center;gap:12px}
+.brand .bdg{width:48px;height:48px;flex:0 0 48px;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.08),0 6px 16px rgba(29,78,216,.18)}
+.brand .pgh{direction:ltr;text-align:right;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;color:var(--acc-d)}
+.brand .pgen{font-size:calc(12.5px * var(--k,1));letter-spacing:0;color:var(--ink2);margin-top:2px;font-weight:600}
+.top{position:relative}
+.top::after{content:"Ideal Nurse";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);direction:ltr;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:calc(12.5px * var(--k,1));font-weight:800;letter-spacing:-.01em;color:var(--acc);pointer-events:none}
 </style></head><body><div id="app">
 
 <!-- HOME -->
 <section class="sc on" id="home">
  <div class="hd"><div class="hdctx">العناية المركزة · نسخة الجيب</div>
   <div class="gear" onclick="go('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div></div>
- <div class="pgt"><h1 class="pgh">دليل التمريض</h1><div class="pgen">NURSING REFERENCE</div></div>
+ <div class="pgt brand"><svg class="bdg" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#bg1)"/><path d="M256 96L388 172V332L256 408L124 332V172Z" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/><path d="M256 332C196 290 172 262 172 230a42 42 0 0 1 84-14a42 42 0 0 1 84 14C340 262 316 290 256 332z" fill="#bae6fd"/><path d="M188 262H230L248 228L270 296L286 262H326" fill="none" stroke="#1e3a8a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1 class="pgh">Ideal Nurse</h1><div class="pgen">دليل التمريض</div></div></div>
  <div class="sr" onclick="go('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg> ابحث عن خطة أو دواء أو موضوع</div>
  <div class="body">
   <div class="grp">رعاية مباشرة</div>

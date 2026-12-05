@@ -1,6 +1,6 @@
 {
- "name": "دليل التمريض",
- "short_name": "التمريض",
+ "name": "Ideal Nurse - دليل التمريض",
+ "short_name": "Ideal Nurse",
  "description": "مرجع تمريضي شخصي — خطط وأدوية وأساسيات (مسودة للمراجعة)",
  "start_url": "./",
  "scope": "./",
@@ -9,7 +9,7 @@
  "dir": "rtl",
  "lang": "ar",
  "background_color": "#ffffff",
- "theme_color": "#1657b8",
+ "theme_color": "#1d4ed8",
  "icons": [
   {
    "src": "icon-192.png",
