@@ -476,6 +476,7 @@
     window.renderSearch = wrapped;
   }
 
+  try{window.IN_ECG=ECG;window.IN_XR=XR;window.IN_ECG_G=ECG_G;window.IN_XR_G=XR_G;}catch(e){}
   /* ---------- ٦) التركيب ---------- */
   function mount() {
     try {

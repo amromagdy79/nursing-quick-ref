@@ -1914,6 +1914,7 @@
     window.renderSearch = wrapped;
   }
 
+  try{window.IN_ABBR=ABBR;window.IN_LABS=LABS;window.IN_SEC_ABBR=SEC_ABBR;window.IN_SEC_LABS=SEC_LABS;}catch(e){}
   /* ---------- ٨) الواجهة اللي بتتكلم مع التطبيق ---------- */
   var IN = {
     openAbbr: function () {
