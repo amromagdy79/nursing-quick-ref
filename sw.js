@@ -1,5 +1,5 @@
 /* دليل التمريض — service worker: cache-first, network fallback */
-const CACHE = 'nursing-shell-v81';
+const CACHE = 'nursing-shell-v83';
 const SHELL = ['./',
   './index.html',
   './abbr-labs.js',
