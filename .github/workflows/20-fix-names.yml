@@ -1,0 +1,31 @@
+name: fix-names
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-names.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore the real filename
+        run: |
+          git config user.name "Instinct"
+          git config user.email "instinct@users.noreply.github.com"
+          changed=0
+          for target in index.html sw.js abbr-labs.js ecg-xray.js; do
+            src=$(ls -1 [0-9]*-"$target" 2>/dev/null | sort -V | tail -1)
+            if [ -n "$src" ]; then
+              git mv -f "$src" "$target"
+              echo "renamed $src -> $target"
+              changed=1
+            fi
+          done
+          if [ "$changed" = "1" ]; then
+            git commit -m "v83: publish under the real filenames"
+            git push
+          else
+            echo "nothing to rename"
+          fi
