@@ -1,8 +1,5 @@
 name: fix-names
-on:
-  push:
-    paths:
-      - '.github/workflows/fix-names.yml'
+on: push
 permissions:
   contents: write
 jobs:
