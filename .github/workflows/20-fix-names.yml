@@ -7,22 +7,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: restore the real filename
+      - name: fix filenames and globals
         run: |
           git config user.name "Instinct"
           git config user.email "instinct@users.noreply.github.com"
-          changed=0
           for target in index.html sw.js abbr-labs.js ecg-xray.js; do
             src=$(ls -1 [0-9]*-"$target" 2>/dev/null | sort -V | tail -1)
             if [ -n "$src" ]; then
               git mv -f "$src" "$target"
               echo "renamed $src -> $target"
-              changed=1
             fi
           done
-          if [ "$changed" = "1" ]; then
-            git commit -m "v83: publish under the real filenames"
+          python3 - <<'PY'
+          def insert(path, marker, line):
+              s = open(path, encoding='utf-8').read()
+              if line in s:
+                  return False
+              i = s.rfind(marker) + len(marker)
+              s = s[:i] + line + "\n" + s[i:]
+              open(path, 'w', encoding='utf-8').write(s)
+              return True
+          a = insert('abbr-labs.js', 'window.renderSearch = wrapped;\n  }\n\n', '  try{window.IN_ABBR=ABBR;window.IN_LABS=LABS;window.IN_SEC_ABBR=SEC_ABBR;window.IN_SEC_LABS=SEC_LABS;}catch(e){}')
+          e = insert('ecg-xray.js', 'window.renderSearch = wrapped;\n  }\n\n', '  try{window.IN_ECG=ECG;window.IN_XR=XR;window.IN_ECG_G=ECG_G;window.IN_XR_G=XR_G;}catch(e){}')
+          print('inserted', a, e)
+          PY
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "v83: expose labs and ecg data for the search index"
             git push
           else
-            echo "nothing to rename"
+            echo "nothing to change"
           fi
