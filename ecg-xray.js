@@ -522,3 +522,326 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
+
+/* ============================================================
+   عارض فيلم الأشعة — الشاشة كلها، تكبير جوّاه بس.
+   المواصفات من مراجعة كلود: شريط علوي ٦٤px، أزرار كبّر/صغّر/رجّع/اقفل،
+   درجات ١× ← ٢× ← ٤× ← ٦×، خريطة صغيرة عند التكبير، وحالات تحميل وفشل.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__XRVIEW) return;
+  window.__XRVIEW = 1;
+
+  var STEPS = [1, 2, 4, 6];
+  var MAX = 6;
+  var ov, img, stage, btnZ, btnO, btnR, ttl, mini, badge, hint, load, fail, failT, s = 1, tx = 0, ty = 0;
+  var ptr = {}, drag = null, pinch = null, lastTap = 0, hintDone = false, loadTimer = null, curSrc = '', curName = '', userZoomed = false;
+
+  var CSS = [
+    '#xrv{position:fixed;inset:0;z-index:9999;display:none;background:#000;touch-action:none;overscroll-behavior:contain;font-family:inherit}',
+    '#xrv.on{display:block}',
+    '#xrv .xbar{position:absolute;top:0;left:0;right:0;height:64px;background:#121417;border-bottom:1px solid #2A2F36;display:flex;align-items:center;gap:8px;padding:0 8px;direction:rtl}',
+    '#xrv .xbtn{height:48px;min-width:48px;background:#23272E;border:0;border-radius:10px;color:#fff;font-family:inherit;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0 8px}',
+    '#xrv .xbtn i{font-style:normal;font-size:18px;line-height:1}',
+    '#xrv .b:disabled{opacity:.35}',
+    '#xrv .xttl{position:absolute;top:64px;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:center;padding:0 18px;background:#121417;border-bottom:1px solid #2A2F36;font-size:15px;font-weight:700;color:#fff;text-align:center;line-height:1.35;overflow:hidden}',
+    '#xrv .xstage{position:absolute;top:112px;bottom:0;left:0;right:0;overflow:hidden;display:flex;align-items:center;justify-content:center}',
+    '#xrv .xstage img{max-width:100%;max-height:100%;transform-origin:center center;will-change:transform;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;opacity:1;transition:opacity .15s}',
+    '#xrv .xstage img.pend{opacity:.35}',
+    '#xrv .xhint{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;width:260px;height:40px;border-radius:20px;background:rgba(18,20,23,.92);border:1px solid #2A2F36;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:none;opacity:0;transition:opacity .2s}',
+    '#xrv .xhint.on{opacity:1}',
+    '#xrv .xmini{position:absolute;left:12px;bottom:34px;width:85px;height:96px;border:1px solid #9AA3AF;background:rgba(0,0,0,.5);display:none;overflow:hidden}'
+    ,'#xrv .xmini b{position:absolute;border:2px solid #FFC533;display:block}',
+    '#xrv .xmini.on{display:block}',
+    '#xrv .xmini img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.85}',
+    '#xrv .xzb{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;min-width:56px;height:32px;border-radius:8px;background:rgba(18,20,23,.85);color:#fff;font-size:14px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 8px}',
+    '#xrv .xzb.on{display:flex}',
+    '#xrv .xspin{position:absolute;left:50%;top:50%;margin:-20px 0 0 -20px;width:40px;height:40px;border-radius:50%;border:4px solid #2A2F36;border-top-color:#4DA3FF;animation:xrvspin .9s linear infinite;display:none}',
+    '#xrv.loading .xspin{display:block}',
+    '@keyframes xrvspin{to{transform:rotate(360deg)}}',
+    '#xrv .xltxt{position:absolute;left:0;right:0;top:calc(50% + 34px);text-align:center;font-size:15px;color:#C8CED6;display:none}',
+    '#xrv.loading .xltxt{display:block}',
+    '#xrv .xfail{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;display:none;padding:0 32px;direction:rtl}',
+    '#xrv.failed .xfail{display:block}',
+    '#xrv .xfail .bang{width:48px;height:48px;margin:0 auto 22px;border-radius:50%;border:3px solid #FFC533;color:#FFC533;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}',
+    '#xrv .xfail h3{font-size:18px;font-weight:700;color:#fff;margin-bottom:12px}',
+    '#xrv .xfail p{font-size:14px;line-height:1.6;color:#C8CED6;margin-bottom:26px}',
+    '#xrv .xfail button{width:160px;height:48px;border:0;border-radius:10px;background:#4DA3FF;color:#000;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}'
+  ].join('\n');
+
+  var TXT = {
+    ar: { close: 'اقفل', zin: 'كبّر', zout: 'صغّر', zrst: 'رجّع الحجم', load: 'بنحمّل الفيلم…',
+          hint: 'اسحب بصباعك عشان تتحرك ✋', failOn: 'الفيلم مفتحش',
+          failOff: 'الفيلم ده لسه متحمّلش على موبايلك',
+          failOffP: 'افتح النت وافتح الفيلم مرة،<br>وبعدها هتلاقيه من غير نت.',
+          retry: 'جرّب تاني', alt: 'فيلم أشعة' },
+    en: { close: 'Close', zin: 'Zoom in', zout: 'Zoom out', zrst: 'Reset', load: 'Loading the film…',
+          hint: 'Drag with your finger to move ✋', failOn: 'The film did not open',
+          failOff: 'This film is not on your phone yet',
+          failOffP: 'Open the internet and open the film once,<br>then you will find it offline.',
+          retry: 'Try again', alt: 'X-ray film' }
+  };
+
+  function curLang() {
+    try { if (typeof window.__xrLang === 'function') return window.__xrLang() === 'en' ? 'en' : 'ar'; } catch (e) {}
+    try { if (localStorage.getItem('in.lang') === 'en') return 'en'; } catch (e) {}
+    return 'ar';
+  }
+
+  /* كل نصوص العارض بتتكتب صراحةً في الاتجاهين — العربي ما بيتغيّرش */
+  function setViewerLang() {
+    if (!ov) return;
+    var t = TXT[curLang()];
+    var c = ov.querySelector('#xrvclose');
+    if (c) { c.setAttribute('aria-label', t.close); var cs = c.querySelector('span'); if (cs) cs.textContent = t.close; }
+    if (btnZ) btnZ.setAttribute('aria-label', t.zin);
+    if (btnO) btnO.setAttribute('aria-label', t.zout);
+    if (btnR) btnR.setAttribute('aria-label', t.zrst);
+    if (hint) hint.textContent = t.hint;
+    var lt = ov.querySelector('.xltxt'); if (lt) lt.textContent = t.load;
+    var rt = ov.querySelector('#xrvretry'); if (rt) rt.textContent = t.retry;
+    if (img) img.setAttribute('alt', t.alt);
+    var fh = ov.querySelector('#xrvfh'), fp = ov.querySelector('#xrvfp');
+    if (fh) fh.textContent = navigator.onLine ? t.failOn : t.failOff;
+    if (fp) fp.innerHTML = navigator.onLine ? '' : t.failOffP;
+  }
+  window.__XRVIEW_LANG = setViewerLang;
+
+  function build() {
+    var st = document.createElement('style');
+    st.id = 'xrvcss';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    ov = document.createElement('div');
+    ov.id = 'xrv';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML =
+      '<div class="xbar">' +
+        '<button class="xbtn" id="xrvclose" aria-label="اقفل"><i>✕</i><span>اقفل</span></button>' +
+        '<button class="xbtn" id="xrvz" aria-label="كبّر"><i>+</i></button>' +
+        '<button class="xbtn" id="xrvo" aria-label="صغّر"><i>−</i></button>' +
+        '<button class="xbtn" id="xrvr" aria-label="رجّع الحجم"><i>↺</i></button>' +
+      '</div>' +
+      '<div class="xttl" id="xrvttl"></div>' +
+      '<div class="xstage"><img alt="فيلم أشعة"></div>' +
+      '<div class="xmini"><img alt=""><b></b></div>' +
+      '<div class="xhint">اسحب بصباعك عشان تتحرك ✋</div>' +
+      '<div class="xzb"></div>' +
+      '<div class="spin"></div>' +
+      '<div class="xltxt">بنحمّل الفيلم…</div>' +
+      '<div class="xfail"><div class="bang">!</div><h3 id="xrvfh">الفيلم ده لسه متحمّلش على موبايلك</h3>' +
+        '<p id="xrvfp">افتح النت وافتح الفيلم مرة،<br>وبعدها هتلاقيه من غير نت.</p>' +
+        '<button id="xrvretry">جرّب تاني</button></div>';
+    document.body.appendChild(ov);
+
+    img = ov.querySelector('img');
+    stage = ov.querySelector('.xstage');
+    btnZ = ov.querySelector('#xrvz');
+    btnO = ov.querySelector('#xrvo');
+    btnR = ov.querySelector('#xrvr');
+    ttl = ov.querySelector('#xrvttl');
+    mini = ov.querySelector('.xmini');
+    badge = ov.querySelector('.xzb');
+    hint = ov.querySelector('.xhint');
+    failT = ov.querySelector('#xrvfh');
+
+    ov.querySelector('#xrvclose').addEventListener('click', close);
+    btnZ.addEventListener('click', function () { step(1); });
+    btnO.addEventListener('click', function () { step(-1); });
+    btnR.addEventListener('click', function () { setScale(1, true); });
+    ov.querySelector('#xrvretry').addEventListener('click', function () { load(curSrc); });
+
+    ov.addEventListener('pointerdown', down);
+    ov.addEventListener('pointermove', move);
+    ov.addEventListener('pointerup', up);
+    ov.addEventListener('pointercancel', up);
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    img.addEventListener('load', function () {
+      clearTimeout(loadTimer);
+      ov.classList.remove('loading');
+      img.classList.remove('pend');
+      img.style.transition = 'none';
+      if (!userZoomed) setScale(1, false);
+      ov.classList.remove('failed');
+      img.style.visibility = '';
+    });
+    img.addEventListener('error', function () {
+      clearTimeout(loadTimer);
+      ov.classList.remove('loading');
+      showFail();
+    });
+  }
+
+  function showFail() {
+    var online = navigator.onLine, t = TXT[curLang()];
+    failT.textContent = online ? t.failOn : t.failOff;
+    ov.querySelector('#xrvfp').innerHTML = online ? '' : t.failOffP;
+    img.style.visibility = 'hidden';
+    ov.classList.add('failed');
+    sync();
+  }
+
+  function load(src) {
+    if (!ov) build();
+    ov.classList.remove('failed');
+    ov.classList.add('loading');
+    img.classList.add('pend');
+    img.style.visibility = '';
+    clearTimeout(loadTimer);
+    loadTimer = setTimeout(function () {
+      if (ov.classList.contains('loading')) ov.classList.add('loading');
+    }, 200);
+    img.removeAttribute('src');
+    img.src = src;
+    curSrc = src;
+    userZoomed = false;
+    var th = mini.querySelector('img');
+    if (th) { th.src = src; }
+    setScale(1, false);
+    sync();
+  }
+
+  function open(src, name) {
+    if (!ov) build();
+    setViewerLang();
+    curName = name || '';
+    ttl.textContent = curName;
+    hintDone = false;
+    hint.classList.remove('on');
+    ov.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    load(src);
+  }
+
+  function close() {
+    if (!ov) return;
+    ov.classList.remove('on', 'loading', 'failed');
+    document.documentElement.style.overflow = '';
+    img.removeAttribute('src');
+    img.style.transform = '';
+    s = 1; tx = 0; ty = 0;
+  }
+
+  function clamp() {
+    var r = stage.getBoundingClientRect();
+    var iw = img.clientWidth * s, ih = img.clientHeight * s;
+    var mx = Math.max(0, (iw - r.width) / 2), my = Math.max(0, (ih - r.height) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx));
+    ty = Math.min(my, Math.max(-my, ty));
+  }
+
+  function setScale(n, animate) {
+    s = Math.min(MAX, Math.max(1, n));
+    if (s === 1) { tx = 0; ty = 0; }
+    clamp();
+    img.style.transition = animate ? 'transform .18s ease' : 'none';
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    sync();
+  }
+
+  function step(dir) {
+    userZoomed = true;
+    var i = STEPS.indexOf(s);
+    if (i < 0) i = STEPS.findIndex(function (v) { return v >= s; });
+    var n = STEPS[Math.min(STEPS.length - 1, Math.max(0, i + dir))];
+    setScale(n, true);
+  }
+
+  function sync() {
+    if (!ov) return;
+    var failed = ov.classList.contains('failed'), loading = ov.classList.contains('loading');
+    btnZ.disabled = failed || loading || s >= MAX;
+    btnO.disabled = failed || loading || s <= 1;
+    btnR.disabled = failed || loading || s <= 1;
+    badge.textContent = ar(s);
+    badge.classList.toggle('on', !failed && !loading && s > 1);
+    mini.classList.toggle('on', !failed && !loading && s >= 2);
+    if (mini.classList.contains('on')) {
+      var r = stage.getBoundingClientRect();
+      var iw = img.clientWidth * s, ih = img.clientHeight * s;
+      var vw = Math.min(1, r.width / iw), vh = Math.min(1, r.height / ih);
+      var cx = Math.min(1 - vw, Math.max(0, (0.5 * iw - tx - r.width / 2) / iw));
+      var cy = Math.min(1 - vh, Math.max(0, (0.5 * ih - ty - r.height / 2) / ih));
+      var b = mini.querySelector('b');
+      b.style.width = Math.max(10, vw * 85) + 'px';
+      b.style.height = Math.max(10, vh * 96) + 'px';
+      b.style.left = (cx * 85) + 'px';
+      b.style.top = (cy * 96) + 'px';
+    }
+  }
+
+  function ar(n) {
+    return String(n).replace(/\d/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; }) + '\u00d7';
+  }
+
+  function dist(a, b) { return Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)); }
+
+  function down(e) {
+    ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(ptr);
+    if (ids.length === 1) drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, id: e.pointerId, moved: false };
+    if (ids.length === 2) { pinch = { d: dist(ptr[ids[0]], ptr[ids[1]]), s: s }; drag = null; }
+  }
+
+  function move(e) {
+    if (!ptr[e.pointerId]) return;
+    ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(ptr);
+    if (ids.length === 2 && pinch) {
+      var d = dist(ptr[ids[0]], ptr[ids[1]]);
+      if (pinch.d > 0) { userZoomed = true; setScale(pinch.s * (d / pinch.d), false); }
+      hideHint();
+      return;
+    }
+    if (ids.length === 1 && drag && drag.id === e.pointerId) {
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+      if (s > 1) { setScale(s, false); tx = drag.tx + dx; ty = drag.ty + dy; clamp(); img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; hideHint(); }
+    }
+  }
+
+  function hideHint() {
+    if (!hintDone) { hintDone = true; hint.classList.remove('on'); }
+  }
+
+  function up(e) {
+    delete ptr[e.pointerId];
+    var ids = Object.keys(ptr);
+    if (ids.length === 0) {
+      if (drag && drag.id === e.pointerId && !drag.moved) {
+        var now = Date.now();
+        if (now - lastTap < 320) {
+          var r = stage.getBoundingClientRect();
+          var cx = e.clientX - r.left - r.width / 2, cy = e.clientY - r.top - r.height / 2;
+          userZoomed = true;
+          setScale(2.5, true);
+          tx = -cx * (s - 1); ty = -cy * (s - 1); clamp();
+          img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+          lastTap = 0;
+        } else { lastTap = now; }
+      }
+      drag = null; pinch = null;
+    } else if (ids.length === 1) {
+      var k = ids[0];
+      drag = { x: ptr[k].x, y: ptr[k].y, tx: tx, ty: ty, id: +k, moved: true };
+      pinch = null;
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'IMG') return;
+    if (ov && ov.contains(t)) return;
+    var box = t.closest && t.closest('.xrim');
+    if (!box) return;
+    e.preventDefault();
+    var card = box.closest('.attile') || box.parentElement;
+    var nm = card ? (card.querySelector('b') || {}).textContent : '';
+    open(t.currentSrc || t.src, (nm || '').trim());
+  }, true);
+
+  window.__XRVIEW_OPEN = open;
+})();
